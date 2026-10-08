@@ -148,6 +148,20 @@ async function main() {
     )
   `);
 
+  // 만들자마자 잠근다. Supabase 는 public 의 새 테이블에 anon·authenticated
+  // 접근을 기본으로 준다 — 그대로 두면 프로젝트 URL 을 아는 누구나 이 표를
+  // 읽고 쓴다. 실제로 보안 어드바이저가 critical(rls_disabled_in_public) 로
+  // 잡았고, 바깥에서 행을 넣을 수 있으면 실행기가 마이그레이션을 건너뛴다.
+  //
+  // 이 테이블은 앱이 건드리지 않는다. 정책을 만들지 않으므로 RLS 가 전부
+  // 거부하고, 직접 접속(여기)만 남는다. 몇 번을 돌려도 결과가 같다.
+  // anon·authenticated 는 Supabase 의 롤이다. 평범한 Postgres 에는 없을 수
+  // 있으므로 없으면 조용히 넘어간다 — 그 환경에는 애초에 노출될 경로가 없다.
+  await client
+    .query('revoke all on schema_migrations from anon, authenticated')
+    .catch(() => {});
+  await client.query('alter table schema_migrations enable row level security');
+
   const files = (await readdir(DIR)).filter((f) => f.endsWith('.sql')).sort();
   if (files.length === 0) {
     console.log('마이그레이션 파일이 없습니다.');
