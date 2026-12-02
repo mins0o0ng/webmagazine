@@ -80,6 +80,8 @@ npm run db:migrate -- --adopt   # 이미 적용된 것은 실행하지 않고 �
 20260907000000_contrib.sql     기고 권한 · 초대장 · updated_at 트리거 수정  ← M2-1
 20260912000000_notion.sql      notion_page_id · post-images 버킷            ← M2-4
 20260913000000_engage.sql      좋아요 프라이버시 · 댓글 길이 제한            ← M3 · M3-1
+20261008000000_lock_migrations.sql  schema_migrations 잠금 (보안 어드바이저 critical)
+20261202000000_advisor_warnings.sql 정책·트리거 함수를 private 스키마로 · search_path 고정
 ```
 
 **B. 손으로 (스크립트를 못 쓰는 상황이라면)**
