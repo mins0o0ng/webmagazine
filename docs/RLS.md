@@ -110,6 +110,12 @@ create or replace function may_write() returns boolean
 함수 이름을 컬럼(`can_write`)과 다르게(`may_write`) 둔 것도 의도다. 정책 본문에서
 `can_write` 라고 쓰면 읽는 사람이 매번 "이게 컬럼인가 함수인가" 를 확인해야 한다.
 
+**두 헬퍼와 카운터 트리거 함수 둘(`sync_like_count`, `sync_comment_count`)은
+`private` 스키마에 있다** (`20261202000000_advisor_warnings.sql`). `public` 에 두면
+`/rest/v1/rpc/is_admin` 처럼 API 로 누구나 부를 수 있다. 그렇다고 EXECUTE 를
+회수하면 안 된다 — 정책은 요청한 롤 권한으로 평가되므로 글 읽기부터 실패한다.
+정책·트리거는 함수를 OID 로 들고 있어서 스키마를 옮겨도 그대로 돈다.
+
 ---
 
 ## 4. RLS 가 **못** 막는 것
