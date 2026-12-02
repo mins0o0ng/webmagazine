@@ -373,6 +373,20 @@ UTC 18:00 = **KST 새벽 3시**, 하루 한 번이다.
 서울에 만들었다면 그대로 두고, 다른 리전에 만들었다면 이 값을 맞춰 바꾼다.
 Hobby 플랜은 리전을 하나만 지정할 수 있다.
 
+### 3.6 빌드가 `next/font` 에서 멈출 때
+
+```
+An error occurred in `next/font`.
+TypeError: Cannot read properties of null (reading '1')
+    at …/@next/font/dist/google/loader.js:122
+```
+
+코드와 무관하다. Google Fonts 가 확장자 없는 글꼴 주소(`/l/font?kit=…`)를 주면
+Next 15.5.x 의 로더가 거기서 죽는다. `npm install` 직후 `postinstall` 로
+`scripts/patch-next-font.mjs` 가 그 한 줄을 고친다. 빌드 로그 앞부분에
+`[patch-next-font]` 줄이 보이면 적용된 것이다. Next 를 16.4.3 이상으로 올리면
+스크립트와 `postinstall` 을 지운다.
+
 ---
 
 ## 4. 배포 후 점검
